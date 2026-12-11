@@ -89,6 +89,123 @@
       "needBeforeBirth": false,
       "joint": false,
       "note": "安撫哄睡用，視寶寶氣質決定，可晚點買。"
+    },
+    {
+      "id": "item-mxinm2cgrjm8",
+      "name": "奶嘴",
+      "priceMin": 200,
+      "priceMax": 500,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "出生前必備"
+    },
+    {
+      "id": "item-mxinm345t2bo",
+      "name": "奶瓶",
+      "priceMin": 300,
+      "priceMax": 900,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "出生前必備"
+    },
+    {
+      "id": "item-mxinm3gxvp5q",
+      "name": "包屁衣",
+      "priceMin": 300,
+      "priceMax": 900,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "出生前必備"
+    },
+    {
+      "id": "item-mxinm3t4rp5a",
+      "name": "安撫巾",
+      "priceMin": 300,
+      "priceMax": 900,
+      "needBeforeBirth": false,
+      "joint": false,
+      "note": "可晚點"
+    },
+    {
+      "id": "item-mxinm4asev5b",
+      "name": "防踢背心",
+      "priceMin": 500,
+      "priceMax": 1200,
+      "needBeforeBirth": false,
+      "joint": false,
+      "note": "可晚點"
+    },
+    {
+      "id": "item-mxinm4r5k7zg",
+      "name": "防抓手套",
+      "priceMin": 150,
+      "priceMax": 400,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "出生前必備"
+    },
+    {
+      "id": "item-mxinm576fnw2",
+      "name": "口水巾",
+      "priceMin": 150,
+      "priceMax": 500,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "出生前必備"
+    },
+    {
+      "id": "item-mxinm5iecz0h",
+      "name": "尿布",
+      "priceMin": 300,
+      "priceMax": 900,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "出生前必備，消耗品"
+    },
+    {
+      "id": "item-mxinm5swbbwf",
+      "name": "嬰兒鞋",
+      "priceMin": 500,
+      "priceMax": 1500,
+      "needBeforeBirth": false,
+      "joint": false,
+      "note": "可晚點"
+    },
+    {
+      "id": "item-mxinm63bn8pb",
+      "name": "寶寶帽",
+      "priceMin": 200,
+      "priceMax": 600,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "出生前必備"
+    },
+    {
+      "id": "item-mxinm6gh2zl7",
+      "name": "寶寶襪",
+      "priceMin": 100,
+      "priceMax": 300,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "出生前必備"
+    },
+    {
+      "id": "item-mxinm6tvw10b",
+      "name": "豆豆被",
+      "priceMin": 800,
+      "priceMax": 2000,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "出生前必備"
+    },
+    {
+      "id": "item-mxinm7arqj7c",
+      "name": "寶寶浴巾",
+      "priceMin": 400,
+      "priceMax": 1000,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "出生前必備"
     }
   ],
   "claims": [],
