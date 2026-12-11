@@ -77,17 +77,19 @@
 
   h1 { 
     font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
-    font-size: 30px; 
+    font-size: clamp(22px, 7.5vw, 30px); 
     font-weight: 900;
     margin: 8px 0 4px; 
     color: #D67A00;
     text-shadow: 2px 2px 0px #FFF, 4px 4px 0px rgba(247, 208, 44, 0.5);
     letter-spacing: 1px;
+    white-space: nowrap;
   }
   .sub { 
     color: #7D6B58; 
     font-size: 15px; 
     font-weight: 700;
+    line-height: 1.7;
     background: rgba(255, 255, 255, 0.7);
     display: inline-block;
     padding: 4px 16px;
@@ -277,7 +279,7 @@
     <span class="pokeball" aria-hidden="true"></span>
     </div>
     <h1>皮卡丘的嬰兒用品認領清單</h1>
-    <div class="sub">寶寶預產期 2027 年 5 月 3 日 · 爸爸陳邦豪、媽媽劉宜欣</div>
+    <div class="sub">寶寶預產期 2027 年 5 月 3 日<br>爸爸陳邦豪、媽媽劉宜欣</div>
   </header>
   <div class="sync"><span class="dot"></span><span id="syncText">即時更新中</span></div>
 
