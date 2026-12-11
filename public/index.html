@@ -166,17 +166,78 @@
   .growth-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(247, 208, 44, 0.5); }
   .growth-msg {
     display: none;
-    text-align: center;
-    background: #FFF9DB;
-    border: 3px dashed #F39C12;
-    border-radius: 20px;
-    padding: 16px 20px;
-    font-size: 15px;
-    font-weight: 700;
-    color: #5A4A3A;
     margin-bottom: 20px;
   }
   .growth-msg.show { display: block; }
+  .growth-list {
+    position: relative;
+    margin: 0;
+    padding: 4px 0 4px 28px;
+    list-style: none;
+  }
+  .growth-list::before {
+    content: '';
+    position: absolute;
+    left: 9px;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #F1C40F, #E67E22);
+  }
+  .growth-item {
+    position: relative;
+    background: #FFFFFF;
+    border: 3px solid #FFE066;
+    border-radius: 20px;
+    padding: 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 0 rgba(247, 208, 44, 0.4), 0 10px 20px rgba(0,0,0,0.05);
+  }
+  .growth-item:last-child { margin-bottom: 4px; }
+  .growth-item::before {
+    content: '⚡';
+    position: absolute;
+    left: -29px;
+    top: 16px;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+    background: #FFD93B;
+    border: 2px solid #E67E22;
+    border-radius: 50%;
+  }
+  .growth-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .growth-week {
+    background: #FFD93B;
+    color: #5A4A3A;
+    font-weight: 900;
+    font-size: 15px;
+    padding: 2px 12px;
+    border-radius: 999px;
+    border: 2px solid #E67E22;
+  }
+  .growth-date { font-size: 13px; font-weight: 700; color: #7D6B58; }
+  .growth-item img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+  }
+  .growth-cap {
+    font-size: 14px;
+    font-weight: 700;
+    color: #5A4A3A;
+    margin-top: 10px;
+    text-align: center;
+  }
   .sync .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #4CD137; margin-right: 6px; box-shadow: 0 0 8px #4CD137; }
 
   .progress { 
@@ -373,7 +434,60 @@
     <span class="pokeball" aria-hidden="true"></span>
     皮卡丘的成長歷程
   </button>
-  <div class="growth-msg" id="growthMsg">寶貝球整理中，敬請期待！</div>
+  <div class="growth-msg" id="growthMsg">
+    <ol class="growth-list">
+      <li class="growth-item">
+        <div class="growth-head"><span class="growth-week">5 週 2 天</span><span class="growth-date">2026/09/01</span></div>
+        <img src="growth/w05-2d.jpg" alt="5 週 2 天超音波：妊娠囊" loading="lazy">
+        <div class="growth-cap">妊娠囊 1.09 cm，第一次見面</div>
+      </li>
+      <li class="growth-item">
+        <div class="growth-head"><span class="growth-week">7 週 3 天</span><span class="growth-date">2026/09/17</span></div>
+        <img src="growth/w07-3d-a.jpg" alt="7 週 3 天超音波" loading="lazy">
+        <div class="growth-cap">CRL 1.88 cm</div>
+      </li>
+      <li class="growth-item">
+        <div class="growth-head"><span class="growth-week">7 週 3 天</span><span class="growth-date">2026/09/17</span></div>
+        <img src="growth/w07-3d-b.jpg" alt="7 週 3 天超音波" loading="lazy">
+        <div class="growth-cap">CRL 1.51 cm</div>
+      </li>
+      <li class="growth-item">
+        <div class="growth-head"><span class="growth-week">8 週 1 天</span><span class="growth-date">2026/09/22</span></div>
+        <img src="growth/w08-1d-a.jpg" alt="8 週 1 天超音波：心跳都卜勒" loading="lazy">
+        <div class="growth-cap">心跳 181 bpm</div>
+      </li>
+      <li class="growth-item">
+        <div class="growth-head"><span class="growth-week">8 週 1 天</span><span class="growth-date">2026/09/22</span></div>
+        <img src="growth/w08-1d-b.jpg" alt="8 週 1 天超音波" loading="lazy">
+        <div class="growth-cap">CRL 1.63 cm</div>
+      </li>
+      <li class="growth-item">
+        <div class="growth-head"><span class="growth-week">11 週 2 天</span><span class="growth-date">2026/10/14</span></div>
+        <img src="growth/w11-2d.jpg" alt="11 週 2 天超音波" loading="lazy">
+        <div class="growth-cap">CRL 4.63 cm</div>
+      </li>
+      <li class="growth-item">
+        <div class="growth-head"><span class="growth-week">12 週 1 天</span><span class="growth-date">2026/10/20</span></div>
+        <img src="growth/w12-1d-4d.jpg" alt="12 週 1 天 4D 立體超音波" loading="lazy">
+        <div class="growth-cap">4D 立體影像</div>
+      </li>
+      <li class="growth-item">
+        <div class="growth-head"><span class="growth-week">12 週 1 天</span><span class="growth-date">2026/10/20</span></div>
+        <img src="growth/w12-1d-hr.jpg" alt="12 週 1 天超音波：心跳都卜勒" loading="lazy">
+        <div class="growth-cap">心跳 168 bpm</div>
+      </li>
+      <li class="growth-item">
+        <div class="growth-head"><span class="growth-week">16 週 2 天</span><span class="growth-date">2026/11/17</span></div>
+        <img src="growth/w16-2d.jpg" alt="16 週 2 天超音波" loading="lazy">
+        <div class="growth-cap">CRL 10.36 cm</div>
+      </li>
+      <li class="growth-item">
+        <div class="growth-head"><span class="growth-week">19 週 1 天</span><span class="growth-date">2026/12/08</span></div>
+        <img src="ultrasound-latest.jpg" alt="19 週 1 天超音波" loading="lazy">
+        <div class="growth-cap">心跳 140 bpm</div>
+      </li>
+    </ol>
+  </div>
 
   <div class="progress">
     <div class="row"><span>認領進度</span><b id="progressText">0 / 10 已認領</b></div>
