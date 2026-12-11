@@ -5,53 +5,300 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>皮卡丘的嬰兒用品認領清單</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; background: #faf6ef; color: #3a3129; line-height: 1.6; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  body { 
+    margin: 0; 
+    font-family: 'Noto Sans TC', -apple-system, sans-serif; 
+    background: linear-gradient(135deg, #FFF9E6 0%, #FFF2CC 50%, #FFE066 100%);
+    background-attachment: fixed;
+    color: #38302E; 
+    line-height: 1.6; 
+    overflow-x: hidden;
+  }
+
+  /* 裝飾性背景閃電與精靈球圖騰 */
+  body::before {
+    content: "⚡";
+    position: fixed;
+    top: 10px;
+    left: 20px;
+    font-size: 80px;
+    color: rgba(255, 217, 59, 0.3);
+    z-index: -1;
+    transform: rotate(-15deg);
+    pointer-events: none;
+  }
+  body::after {
+    content: "⚡";
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 100px;
+    color: rgba(255, 217, 59, 0.3);
+    z-index: -1;
+    transform: rotate(25deg);
+    pointer-events: none;
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; position: relative; }
+  
   header { text-align: center; padding: 12px 0 8px; }
-  h1 { font-size: 28px; margin: 8px 0 4px; }
-  .sub { color: #8a7a68; font-size: 15px; }
-  .sync { font-size: 13px; color: #8a7a68; text-align: center; margin: 6px 0 18px; }
-  .sync .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #58a05c; margin-right: 6px; }
-  .progress { background: #fff; border: 1px solid #e8ddcb; border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
-  .progress .row { display: flex; justify-content: space-between; font-size: 15px; }
-  .bar { height: 10px; background: #efe6d4; border-radius: 6px; margin-top: 10px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: #d98e5f; width: 0%; transition: width .4s; }
-  .howto { background: #fff8e7; border: 1px solid #f0dfb8; border-radius: 12px; padding: 12px 16px; font-size: 14px; margin-bottom: 20px; }
-  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+
+  /* 皮卡丘 SVG 臉部樣式 */
+  .pika-face {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 8px;
+    filter: drop-shadow(0 4px 8px rgba(238, 154, 0, 0.3));
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* 標題區：皮卡丘左右各一顆純 CSS 寶貝球 */
+  .hero { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .pokeball {
+    width: 30px; height: 30px; border-radius: 50%; flex: none;
+    background: linear-gradient(to bottom, #EE3E36 0 46%, #222 46% 54%, #fff 54% 100%);
+    border: 3px solid #222;
+    position: relative;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  }
+  .pokeball::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #fff; border: 3px solid #222;
+    transform: translate(-50%, -50%);
+  }
+
+  h1 { 
+    font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+    font-size: 30px; 
+    font-weight: 900;
+    margin: 8px 0 4px; 
+    color: #D67A00;
+    text-shadow: 2px 2px 0px #FFF, 4px 4px 0px rgba(247, 208, 44, 0.5);
+    letter-spacing: 1px;
+  }
+  .sub { 
+    color: #7D6B58; 
+    font-size: 15px; 
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.7);
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 20px;
+    border: 2px solid #FFE066;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+  }
+
+  .sync { font-size: 13px; color: #7D6B58; text-align: center; margin: 10px 0 18px; font-weight: 700; }
+  .sync .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #4CD137; margin-right: 6px; box-shadow: 0 0 8px #4CD137; }
+
+  .progress { 
+    background: #FFFFFF; 
+    border: 3px solid #FFE066; 
+    border-radius: 20px; 
+    padding: 16px 20px; 
+    margin-bottom: 20px; 
+    box-shadow: 0 6px 0px rgba(247, 208, 44, 0.4), 0 10px 20px rgba(0,0,0,0.05);
+  }
+  .progress .row { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; color: #5A4A3A; }
+  .progress .row b { color: #E67E22; font-size: 18px; }
+  .bar { height: 14px; background: #FFF3CD; border-radius: 7px; margin-top: 10px; overflow: hidden; border: 2px solid #FFE066; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #F1C40F, #E67E22); width: 0%; transition: width .4s; border-radius: 5px; }
+
+  .howto { 
+    background: #FFF9DB; 
+    border: 3px dashed #F39C12; 
+    border-radius: 20px; 
+    padding: 16px 20px; 
+    font-size: 14px; 
+    margin-bottom: 24px; 
+    color: #5A4A3A;
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.1);
+    position: relative;
+  }
+  .howto b { color: #D35400; font-size: 16px; }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
   @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
-  .card { background: #fff; border: 1px solid #e8ddcb; border-radius: 14px; padding: 16px; position: relative; }
-  .card.claimed { border-color: #d98e5f; }
-  .card h2 { font-size: 19px; margin: 0 0 4px; }
-  .price { font-size: 15px; color: #a05a2c; font-weight: 700; }
-  .badges { margin: 6px 0; }
-  .badge { display: inline-block; font-size: 12px; border-radius: 20px; padding: 2px 9px; margin-right: 6px; background: #eef3e6; color: #4c6b3c; }
-  .badge.later { background: #eef1f6; color: #5a6b8a; }
-  .badge.joint { background: #fdeeda; color: #9a6a1f; }
-  .note { font-size: 14px; color: #6d5f4f; margin: 6px 0 12px; }
-  .claimed-stamp { display: inline-block; background: #d98e5f; color: #fff; font-size: 13px; border-radius: 6px; padding: 2px 8px; margin-bottom: 8px; }
-  .sponsor { font-size: 14px; background: #faf6ef; border-radius: 8px; padding: 8px 10px; margin: 6px 0; }
-  .sponsor b { color: #a05a2c; }
-  .sponsor .blessing { color: #6d5f4f; }
-  .btn { display: inline-block; border: none; cursor: pointer; border-radius: 10px; padding: 9px 16px; font-size: 15px; background: #d98e5f; color: #fff; }
-  .btn:disabled { background: #cbbfa9; cursor: default; }
-  .btn.ghost { background: #fff; color: #a05a2c; border: 1px solid #d98e5f; }
-  .btn.small { padding: 5px 10px; font-size: 13px; }
-  .form { margin-top: 10px; border-top: 1px dashed #e8ddcb; padding-top: 12px; }
-  .form input, .form textarea { width: 100%; font-size: 15px; padding: 9px 10px; border: 1px solid #ddd2bd; border-radius: 8px; margin-bottom: 8px; font-family: inherit; }
-  .form textarea { min-height: 64px; resize: vertical; }
-  .msg { font-size: 13px; color: #a05a2c; min-height: 18px; }
-  h2.sec { font-size: 20px; margin: 28px 0 10px; }
-  .wall { background: #fff; border: 1px solid #e8ddcb; border-radius: 14px; padding: 16px; }
-  .wall .empty { color: #8a7a68; font-size: 14px; }
-  .wall-item { border-bottom: 1px solid #f0e8d8; padding: 8px 0; font-size: 14px; }
+  
+  .card { 
+    background: #FFFFFF; 
+    border: 3px solid #FFE066; 
+    border-radius: 20px; 
+    padding: 20px; 
+    position: relative; 
+    box-shadow: 0 6px 0px rgba(247, 208, 44, 0.3), 0 10px 20px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0px rgba(247, 208, 44, 0.4), 0 14px 25px rgba(0,0,0,0.06);
+  }
+  .card.claimed { 
+    border-color: #E67E22; 
+    background: #FFFDF9;
+    box-shadow: 0 6px 0px rgba(230, 126, 34, 0.3), 0 10px 20px rgba(0,0,0,0.04);
+  }
+  
+  .card h2 { font-size: 20px; margin: 0 0 6px; font-weight: 900; color: #2C3E50; }
+  .price { font-size: 16px; color: #E67E22; font-weight: 900; }
+  
+  .badges { margin: 8px 0; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 20px; padding: 3px 10px; margin-right: 6px; background: #E8F8F5; color: #27AE60; border: 1px solid #A3E4D7; }
+  .badge.later { background: #EBF5FB; color: #2980B9; border: 1px solid #AED6F1; }
+  .badge.joint { background: #FEF9E7; color: #D68910; border: 1px solid #F9E79F; }
+  
+  .note { font-size: 14px; color: #7F8C8D; margin: 8px 0 14px; font-weight: 500; }
+  
+  .claimed-stamp { 
+    display: inline-block; 
+    background: linear-gradient(135deg, #E67E22, #D35400); 
+    color: #FFF; 
+    font-size: 13px; 
+    font-weight: 900;
+    border-radius: 8px; 
+    padding: 3px 10px; 
+    margin-bottom: 10px; 
+    box-shadow: 0 2px 5px rgba(211, 84, 0, 0.3);
+    letter-spacing: 1px;
+  }
+  
+  .sponsor { font-size: 14px; background: #FFFDF5; border: 2px solid #FFEEBA; border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+  .sponsor b { color: #D35400; font-size: 15px; }
+  .sponsor .blessing { color: #5A4A3A; margin-top: 4px; font-style: italic; }
+  
+  .btn { 
+    display: inline-block; 
+    border: none; 
+    cursor: pointer; 
+    border-radius: 12px; 
+    padding: 10px 20px; 
+    font-size: 15px; 
+    font-weight: 700;
+    background: linear-gradient(135deg, #F1C40F, #F39C12); 
+    color: #fff; 
+    box-shadow: 0 4px 0px #D68910, 0 6px 12px rgba(243, 156, 18, 0.3);
+    transition: all 0.1s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0px #D68910, 0 8px 15px rgba(243, 156, 18, 0.4);
+  }
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0px #D68910, 0 3px 8px rgba(243, 156, 18, 0.4);
+  }
+  .btn:disabled { background: #BDC3C7; box-shadow: none; cursor: default; transform: none; }
+  
+  .btn.ghost { 
+    background: #FFF; 
+    color: #E67E22; 
+    border: 2px solid #F39C12; 
+    box-shadow: 0 4px 0px #F5B041, 0 6px 12px rgba(0,0,0,0.03);
+  }
+  .btn.ghost:hover {
+    background: #FFF9E6;
+  }
+  .btn.small { padding: 6px 12px; font-size: 13px; border-radius: 8px; box-shadow: 0 3px 0px #D68910; }
+
+  .form { margin-top: 14px; border-top: 2px dashed #FFE066; padding-top: 14px; }
+  .form input, .form textarea { 
+    width: 100%; 
+    font-size: 15px; 
+    padding: 10px 14px; 
+    border: 2px solid #FFE066; 
+    border-radius: 12px; 
+    margin-bottom: 10px; 
+    font-family: inherit; 
+    background: #FFFDF5;
+    transition: border-color 0.2s;
+  }
+  .form input:focus, .form textarea:focus {
+    outline: none;
+    border-color: #F39C12;
+    background: #FFF;
+  }
+  .form textarea { min-height: 70px; resize: vertical; }
+  .msg { font-size: 13px; color: #E74C3C; min-height: 18px; margin-bottom: 8px; font-weight: 700; }
+  
+  h2.sec { 
+    font-size: 22px; 
+    margin: 36px 0 12px; 
+    font-weight: 900;
+    color: #D67A00;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h2.sec::before {
+    content: "⚡";
+    font-size: 18px;
+  }
+
+  .wall { 
+    background: #FFFFFF; 
+    border: 3px solid #FFE066; 
+    border-radius: 20px; 
+    padding: 20px; 
+    box-shadow: 0 6px 0px rgba(247, 208, 44, 0.3), 0 10px 20px rgba(0,0,0,0.04);
+  }
+  .wall .empty { color: #95A5A6; font-size: 14px; text-align: center; padding: 10px; font-weight: 700; }
+  .wall-item { border-bottom: 2px dashed #FFF3CD; padding: 10px 0; font-size: 14px; color: #34495E; }
+  .wall-item b { color: #E67E22; }
   .wall-item:last-child { border-bottom: none; }
-  footer { text-align: center; color: #8a7a68; font-size: 13px; margin-top: 28px; }
+  
+  footer { 
+    text-align: center; 
+    color: #9A7B4C; 
+    font-size: 14px; 
+    font-weight: 700;
+    margin-top: 36px; 
+    background: rgba(255, 255, 255, 0.6);
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid #FFE066;
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <!-- 內嵌 SVG 皮卡丘臉部圖騰 -->
+    <div class="hero">
+    <span class="pokeball" aria-hidden="true"></span>
+    <svg class="pika-face" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <!-- 左耳 -->
+      <path d="M 25 40 Q 5 15 15 5 Q 25 0 45 25 Z" fill="#FFD93B" stroke="#3A3129" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 15 5 Q 10 2 20 12 Z" fill="#3A3129"/>
+      <!-- 右耳 -->
+      <path d="M 95 40 Q 115 15 105 5 Q 95 0 75 25 Z" fill="#FFD93B" stroke="#3A3129" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M 105 5 Q 110 2 100 12 Z" fill="#3A3129"/>
+      <!-- 頭部主體 -->
+      <circle cx="60" cy="70" r="45" fill="#FFD93B" stroke="#3A3129" stroke-width="4"/>
+      <!-- 左臉頰紅暈 -->
+      <circle cx="33" cy="75" r="10" fill="#FF4757" stroke="#3A3129" stroke-width="3"/>
+      <!-- 右臉頰紅暈 -->
+      <circle cx="87" cy="75" r="10" fill="#FF4757" stroke="#3A3129" stroke-width="3"/>
+      <!-- 眼睛 -->
+      <circle cx="43" cy="62" r="5" fill="#3A3129"/>
+      <circle cx="77" cy="62" r="5" fill="#3A3129"/>
+      <!-- 眼睛高光 -->
+      <circle cx="45" cy="60" r="1.5" fill="#FFF"/>
+      <circle cx="79" cy="60" r="1.5" fill="#FFF"/>
+      <!-- 鼻子 -->
+      <ellipse cx="60" cy="69" rx="2.5" ry="1.5" fill="#3A3129"/>
+      <!-- 微笑嘴巴 -->
+      <path d="M 54 74 Q 60 79 66 74" fill="none" stroke="#3A3129" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span class="pokeball" aria-hidden="true"></span>
+    </div>
     <h1>皮卡丘的嬰兒用品認領清單</h1>
     <div class="sub">寶寶預產期 2027 年 5 月 3 日 · 爸爸陳邦豪、媽媽劉宜欣</div>
   </header>
