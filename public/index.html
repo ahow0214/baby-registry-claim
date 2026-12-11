@@ -164,11 +164,59 @@
     cursor: pointer;
   }
   .growth-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(247, 208, 44, 0.5); }
-  .growth-msg {
+  .growth-overlay {
     display: none;
-    margin-bottom: 20px;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(58, 42, 20, 0.55);
+    padding: 18px 14px;
+    align-items: center;
+    justify-content: center;
   }
-  .growth-msg.show { display: block; }
+  .growth-overlay.show { display: flex; }
+  .growth-modal {
+    background: #FFF8E1;
+    border: 3px solid #FFE066;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 18px 18px 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+    animation: growthPop 0.22s ease-out;
+  }
+  @keyframes growthPop {
+    from { opacity: 0; transform: scale(0.94) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .growth-modal { animation: none; }
+  }
+  .growth-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 19px;
+    font-weight: 900;
+    color: #5A4A3A;
+    font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+  }
+  .growth-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #E67E22;
+    background: #FFD93B;
+    color: #5A4A3A;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    flex: none;
+  }
   .growth-list {
     position: relative;
     margin: 0;
@@ -430,11 +478,16 @@
     <div class="cap">2026 年 12 月 8 日 · 心跳 140 bpm</div>
   </div>
 
-  <button class="growth-btn" type="button" onclick="document.getElementById('growthMsg').classList.toggle('show')">
+  <button class="growth-btn" type="button" onclick="openGrowth()">
     <span class="pokeball" aria-hidden="true"></span>
-    皮卡丘的成長歷程
+    點我看皮卡丘的成長歷程
   </button>
-  <div class="growth-msg" id="growthMsg">
+  <div class="growth-overlay" id="growthOverlay" onclick="if (event.target === this) closeGrowth()">
+    <div class="growth-modal" role="dialog" aria-modal="true" aria-label="皮卡丘的成長歷程">
+      <div class="growth-modal-head">
+        <span>⚡ 皮卡丘的成長歷程</span>
+        <button class="growth-close" type="button" aria-label="關閉" onclick="closeGrowth()">×</button>
+      </div>
     <ol class="growth-list">
       <li class="growth-item">
         <div class="growth-head"><span class="growth-week">5 週 2 天</span><span class="growth-date">2026/09/01</span></div>
@@ -487,7 +540,21 @@
         <div class="growth-cap">心跳 140 bpm</div>
       </li>
     </ol>
+    </div>
   </div>
+  <script>
+    function openGrowth() {
+      document.getElementById('growthOverlay').classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeGrowth() {
+      document.getElementById('growthOverlay').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeGrowth();
+    });
+  </script>
 
   <div class="progress">
     <div class="row"><span>認領進度</span><b id="progressText">0 / 10 已認領</b></div>
