@@ -52,11 +52,20 @@
     height: auto;
     margin: 0 auto 4px;
     filter: drop-shadow(0 4px 8px rgba(238, 154, 0, 0.3));
-    animation: bounce 2s ease-in-out infinite;
+    transform-origin: 50% 90%;
+    animation: pika-dance 3s ease-in-out infinite;
   }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+  @keyframes pika-dance {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+    15% { transform: translateY(-4px) rotate(-3deg) scale(1, 1); }
+    30% { transform: translateY(0) rotate(3deg) scale(1, 1); }
+    45% { transform: translateY(-10px) rotate(0deg) scale(0.96, 1.05); }
+    55% { transform: translateY(0) rotate(0deg) scale(1.06, 0.94); }
+    65% { transform: translateY(-3px) rotate(-2deg) scale(1, 1); }
+    80% { transform: translateY(0) rotate(2deg) scale(1, 1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pika-face { animation: none; }
   }
 
   /* 標題區：皮卡丘左右各一顆純 CSS 寶貝球 */
