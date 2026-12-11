@@ -135,6 +135,39 @@
     font-weight: 700;
     margin-top: 10px;
   }
+
+  .growth-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    font-size: 17px;
+    font-weight: 900;
+    font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+    color: #fff;
+    background: linear-gradient(180deg, #F39C12, #E67E22);
+    border: 3px solid #FFE066;
+    border-radius: 20px;
+    box-shadow: 0 4px 0 rgba(247, 208, 44, 0.5);
+    cursor: pointer;
+  }
+  .growth-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(247, 208, 44, 0.5); }
+  .growth-msg {
+    display: none;
+    text-align: center;
+    background: #FFF9DB;
+    border: 3px dashed #F39C12;
+    border-radius: 20px;
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #5A4A3A;
+    margin-bottom: 20px;
+  }
+  .growth-msg.show { display: block; }
   .sync .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #4CD137; margin-right: 6px; box-shadow: 0 0 8px #4CD137; }
 
   .progress { 
@@ -326,6 +359,12 @@
     <img src="ultrasound-latest.jpg" alt="最新超音波照片">
     <div class="cap">2026 年 12 月 8 日 · 心跳 140 bpm</div>
   </div>
+
+  <button class="growth-btn" type="button" onclick="document.getElementById('growthMsg').classList.toggle('show')">
+    <span class="pokeball" aria-hidden="true"></span>
+    皮卡丘的成長歷程
+  </button>
+  <div class="growth-msg" id="growthMsg">寶貝球整理中，敬請期待！</div>
 
   <div class="progress">
     <div class="row"><span>認領進度</span><b id="progressText">0 / 10 已認領</b></div>
