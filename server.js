@@ -197,6 +197,97 @@ app.post('/api/unclaim', async (req, res, next) => {
   }
 });
 
+// ---- 後台管理 API（給 Muse 空間後台用）----
+// 所有 /api/admin/* 都要帶 x-admin-token，值等於 Render 環境變數 ADMIN_TOKEN。
+// 若未設定 ADMIN_TOKEN，管理功能停用。
+function requireAdmin(req, res, next) {
+  const token = process.env.ADMIN_TOKEN;
+  if (!token) {
+    return res.status(503).json({ ok: false, error: '管理功能尚未啟用。' });
+  }
+  if (req.get('x-admin-token') !== token) {
+    return res.status(401).json({ ok: false, error: '管理密碼不正確。' });
+  }
+  next();
+}
+
+// 新增品項
+app.post('/api/admin/items', requireAdmin, async (req, res, next) => {
+  try {
+    const { id, name, priceMin, priceMax, needBeforeBirth, joint, note } = req.body;
+    const trimmedName = typeof name === 'string' ? name.trim() : '';
+    if (!trimmedName) return res.status(400).json({ ok: false, error: '請填寫品項名稱。' });
+    const itemId = (typeof id === 'string' && id.trim())
+      ? id.trim()
+      : 'item-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const sortResult = await pool.query('SELECT COALESCE(MAX(sort_order), -1) + 1 AS next_order FROM items');
+    const sortOrder = sortResult.rows[0].next_order;
+    const result = await pool.query(
+      `INSERT INTO items (id, name, price_min, price_max, need_before_birth, joint, note, sort_order)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+       RETURNING id, name, price_min, price_max, need_before_birth, joint, note, sort_order`,
+      [itemId, trimmedName, Number(priceMin) || 0, Number(priceMax) || 0, !!needBeforeBirth, !!joint, (typeof note === 'string' ? note.trim() : ''), sortOrder]
+    );
+    const row = result.rows[0];
+    res.status(200).json({ ok: true, item: { id: row.id, name: row.name, priceMin: row.price_min, priceMax: row.price_max, needBeforeBirth: row.need_before_birth, joint: row.joint, note: row.note } });
+  } catch (err) {
+    if (err && err.code === '23505') return res.status(409).json({ ok: false, error: '這個品項 ID 已經存在。' });
+    next(err);
+  }
+});
+
+// 修改品項
+app.put('/api/admin/items/:id', requireAdmin, async (req, res, next) => {
+  try {
+    const { name, priceMin, priceMax, needBeforeBirth, joint, note } = req.body;
+    const trimmedName = typeof name === 'string' ? name.trim() : '';
+    if (!trimmedName) return res.status(400).json({ ok: false, error: '請填寫品項名稱。' });
+    const result = await pool.query(
+      `UPDATE items SET name = $2, price_min = $3, price_max = $4, need_before_birth = $5, joint = $6, note = $7
+       WHERE id = $1
+       RETURNING id, name, price_min, price_max, need_before_birth, joint, note`,
+      [req.params.id, trimmedName, Number(priceMin) || 0, Number(priceMax) || 0, !!needBeforeBirth, !!joint, (typeof note === 'string' ? note.trim() : '')]
+    );
+    if (result.rows.length === 0) return res.status(404).json({ ok: false, error: '找不到這個品項。' });
+    const row = result.rows[0];
+    res.status(200).json({ ok: true, item: { id: row.id, name: row.name, priceMin: row.price_min, priceMax: row.price_max, needBeforeBirth: row.need_before_birth, joint: row.joint, note: row.note } });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// 刪除品項（同時刪除該品項的認領）
+app.delete('/api/admin/items/:id', requireAdmin, async (req, res, next) => {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('DELETE FROM claim_logs WHERE item_id = $1', [req.params.id]);
+    const result = await client.query('DELETE FROM items WHERE id = $1 RETURNING id', [req.params.id]);
+    if (result.rows.length === 0) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ ok: false, error: '找不到這個品項。' });
+    }
+    await client.query('COMMIT');
+    res.status(200).json({ ok: true });
+  } catch (err) {
+    try { await client.query('ROLLBACK'); } catch (e) {}
+    next(err);
+  } finally {
+    client.release();
+  }
+});
+
+// 刪除一筆認領（後台用，需管理密碼）
+app.delete('/api/admin/claims/:id', requireAdmin, async (req, res, next) => {
+  try {
+    const result = await pool.query('DELETE FROM claim_logs WHERE id = $1 RETURNING id', [req.params.id]);
+    if (result.rows.length === 0) return res.status(404).json({ ok: false, error: '找不到這筆認領。' });
+    res.status(200).json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // 未對應到的 API 路徑回傳 404
 app.use('/api', (req, res) => {
   res.status(404).json({ ok: false, error: 'not found' });
