@@ -1,0 +1,96 @@
+{
+  "items": [
+    {
+      "id": "stroller",
+      "name": "嬰兒推車",
+      "priceMin": 15000,
+      "priceMax": 32000,
+      "needBeforeBirth": true,
+      "joint": true,
+      "note": "可近全平躺（新生兒適用），車身穩、遮陽棚大、椅背透氣。"
+    },
+    {
+      "id": "carseat",
+      "name": "成長型汽座",
+      "priceMin": 9000,
+      "priceMax": 20000,
+      "needBeforeBirth": true,
+      "joint": true,
+      "note": "出院第一趟車就要用，選 ISOFIX、可 360 度旋轉。"
+    },
+    {
+      "id": "crib",
+      "name": "床邊床",
+      "priceMin": 10000,
+      "priceMax": 22000,
+      "needBeforeBirth": true,
+      "joint": true,
+      "note": "床墊支撐度夠（偏硬）、高透氣、可水洗，5 月出生怕熱。"
+    },
+    {
+      "id": "pump",
+      "name": "雙邊電動擠乳器",
+      "priceMin": 7000,
+      "priceMax": 13000,
+      "needBeforeBirth": false,
+      "joint": false,
+      "note": "先在醫院或月中試用，確認奶量並量好喇叭罩口徑再買。"
+    },
+    {
+      "id": "sterilizer",
+      "name": "UV 消毒鍋",
+      "priceMin": 5000,
+      "priceMax": 9000,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "可消毒奶瓶、玩具與固齒器，注意部分奶嘴可能霧化。"
+    },
+    {
+      "id": "monitor",
+      "name": "嬰兒監視器",
+      "priceMin": 4000,
+      "priceMax": 9000,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "夜視清晰、具哭聲偵測與溫度顯示。"
+    },
+    {
+      "id": "purifier",
+      "name": "空氣清淨機",
+      "priceMin": 6000,
+      "priceMax": 16000,
+      "needBeforeBirth": false,
+      "joint": true,
+      "note": "放嬰兒房，維持空氣品質；新竹濕度高，搭配除濕留意。"
+    },
+    {
+      "id": "highchair",
+      "name": "成長餐椅",
+      "priceMin": 4000,
+      "priceMax": 9000,
+      "needBeforeBirth": false,
+      "joint": false,
+      "note": "寶寶 4 個月開始吃副食品時用，可晚點買。"
+    },
+    {
+      "id": "carrier",
+      "name": "揹帶",
+      "priceMin": 3500,
+      "priceMax": 8000,
+      "needBeforeBirth": false,
+      "joint": false,
+      "note": "滿月後帶寶寶去實體店試揹再買，每個大人身型不同。"
+    },
+    {
+      "id": "rocker",
+      "name": "電動安撫搖椅",
+      "priceMin": 6000,
+      "priceMax": 13000,
+      "needBeforeBirth": false,
+      "joint": false,
+      "note": "安撫哄睡用，視寶寶氣質決定，可晚點買。"
+    }
+  ],
+  "claims": [],
+  "updatedAt": "2026-12-11T03:12:42.706Z"
+}

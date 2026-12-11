@@ -1,0 +1,1 @@
+{"dependencies":{"dotenv":"^16.4.5","express":"^4.21.2","pg":"^8.13.1"},"description":"皮卡丘的嬰兒用品認領清單：高單價嬰兒用品認領網站，資料存 Neon Postgres，部署到 Render 免費版。","engines":{"node":">=20"},"main":"server.js","name":"baby-registry-claim","scripts":{"seed":"node seed.js","start":"node server.js"},"version":"1.0.0"}

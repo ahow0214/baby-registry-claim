@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>皮卡丘的嬰兒用品認領清單</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; background: #faf6ef; color: #3a3129; line-height: 1.6; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { text-align: center; padding: 12px 0 8px; }
+  h1 { font-size: 28px; margin: 8px 0 4px; }
+  .sub { color: #8a7a68; font-size: 15px; }
+  .sync { font-size: 13px; color: #8a7a68; text-align: center; margin: 6px 0 18px; }
+  .sync .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #58a05c; margin-right: 6px; }
+  .progress { background: #fff; border: 1px solid #e8ddcb; border-radius: 12px; padding: 14px 16px; margin-bottom: 20px; }
+  .progress .row { display: flex; justify-content: space-between; font-size: 15px; }
+  .bar { height: 10px; background: #efe6d4; border-radius: 6px; margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #d98e5f; width: 0%; transition: width .4s; }
+  .howto { background: #fff8e7; border: 1px solid #f0dfb8; border-radius: 12px; padding: 12px 16px; font-size: 14px; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .card { background: #fff; border: 1px solid #e8ddcb; border-radius: 14px; padding: 16px; position: relative; }
+  .card.claimed { border-color: #d98e5f; }
+  .card h2 { font-size: 19px; margin: 0 0 4px; }
+  .price { font-size: 15px; color: #a05a2c; font-weight: 700; }
+  .badges { margin: 6px 0; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 20px; padding: 2px 9px; margin-right: 6px; background: #eef3e6; color: #4c6b3c; }
+  .badge.later { background: #eef1f6; color: #5a6b8a; }
+  .badge.joint { background: #fdeeda; color: #9a6a1f; }
+  .note { font-size: 14px; color: #6d5f4f; margin: 6px 0 12px; }
+  .claimed-stamp { display: inline-block; background: #d98e5f; color: #fff; font-size: 13px; border-radius: 6px; padding: 2px 8px; margin-bottom: 8px; }
+  .sponsor { font-size: 14px; background: #faf6ef; border-radius: 8px; padding: 8px 10px; margin: 6px 0; }
+  .sponsor b { color: #a05a2c; }
+  .sponsor .blessing { color: #6d5f4f; }
+  .btn { display: inline-block; border: none; cursor: pointer; border-radius: 10px; padding: 9px 16px; font-size: 15px; background: #d98e5f; color: #fff; }
+  .btn:disabled { background: #cbbfa9; cursor: default; }
+  .btn.ghost { background: #fff; color: #a05a2c; border: 1px solid #d98e5f; }
+  .btn.small { padding: 5px 10px; font-size: 13px; }
+  .form { margin-top: 10px; border-top: 1px dashed #e8ddcb; padding-top: 12px; }
+  .form input, .form textarea { width: 100%; font-size: 15px; padding: 9px 10px; border: 1px solid #ddd2bd; border-radius: 8px; margin-bottom: 8px; font-family: inherit; }
+  .form textarea { min-height: 64px; resize: vertical; }
+  .msg { font-size: 13px; color: #a05a2c; min-height: 18px; }
+  h2.sec { font-size: 20px; margin: 28px 0 10px; }
+  .wall { background: #fff; border: 1px solid #e8ddcb; border-radius: 14px; padding: 16px; }
+  .wall .empty { color: #8a7a68; font-size: 14px; }
+  .wall-item { border-bottom: 1px solid #f0e8d8; padding: 8px 0; font-size: 14px; }
+  .wall-item:last-child { border-bottom: none; }
+  footer { text-align: center; color: #8a7a68; font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>皮卡丘的嬰兒用品認領清單</h1>
+    <div class="sub">寶寶預產期 2027 年 5 月 3 日 · 爸爸陳邦豪、媽媽劉宜欣</div>
+  </header>
+  <div class="sync"><span class="dot"></span><span id="syncText">即時更新中</span></div>
+
+  <div class="progress">
+    <div class="row"><span>認領進度</span><b id="progressText">0 / 10 已認領</b></div>
+    <div class="bar"><i id="progressBar"></i></div>
+  </div>
+
+  <div class="howto">
+    <b>怎麼認領？</b><br>
+    1. 找到想贊助的品項，按「我要認領」。<br>
+    2. 留下你的名字和一句祝福，送出就完成了。<br>
+    3. 標「適合合資」的品項可以多人一起認領；其他品項一人認領後就會顯示已認領，避免買重複。
+  </div>
+
+  <div class="grid" id="grid"><div class="card"><div class="note">載入中，請稍候…</div></div></div>
+
+  <h2 class="sec">祝福牆</h2>
+  <div class="wall" id="wall"><div class="empty">還沒有祝福，來當第一個吧！</div></div>
+
+  <footer>皮卡丘 2027 年 5 月見 · 謝謝大家的愛</footer>
+</div>
+
+<script>
+let state = { items: [], claims: [] };
+let openFormFor = null;
+let loadedOnce = false;
+
+function fmt(n) { return 'NT$' + n.toLocaleString('en-US'); }
+
+async function fetchState() {
+  try {
+    const r = await fetch('/api/state', { cache: 'no-store' });
+    if (!r.ok) throw new Error('bad status ' + r.status);
+    state = await r.json();
+    loadedOnce = true;
+    render();
+    const t = state.updatedAt ? new Date(state.updatedAt) : new Date();
+    document.getElementById('syncText').textContent =
+      '即時更新中 · 上次同步 ' + t.toLocaleTimeString('zh-Hant', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  } catch (e) {
+    // 還沒成功載入過（例如 Render 免費版主機在休眠、首次開啟要喚醒），
+    // 顯示等候訊息而不是報錯；已載入過則保留上次同步時間，靜靜等下一次輪詢。
+    if (!loadedOnce) {
+      document.getElementById('syncText').textContent = '正在連線同步中，首次開啟可能需要幾十秒喚醒主機…';
+    }
+  }
+}
+
+function claimsFor(itemId) {
+  return state.claims.filter(c => c.itemId === itemId);
+}
+
+function render() {
+  const claimedItemIds = new Set(state.claims.map(c => c.itemId));
+  document.getElementById('progressText').textContent = claimedItemIds.size + ' / ' + state.items.length + ' 已認領';
+  document.getElementById('progressBar').style.width = (state.items.length ? (claimedItemIds.size / state.items.length * 100) : 0) + '%';
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = state.items.map(it => {
+    const cs = claimsFor(it.id);
+    const claimed = cs.length > 0;
+    const canClaim = it.joint || !claimed;
+    const sponsors = cs.map(c =>
+      '<div class="sponsor"><b>' + esc(c.name) + '</b> 認領了這項' +
+      (c.blessing ? '<div class="blessing">「' + esc(c.blessing) + '」</div>' : '') +
+      ' <button class="btn ghost small" onclick="unclaim(\'' + c.id + '\', this)">取消這筆認領</button></div>'
+    ).join('');
+    const form = (openFormFor === it.id) ? (
+      '<div class="form">' +
+      '<input id="name-' + it.id + '" placeholder="你的名字（例如：阿姨）" maxlength="30">' +
+      '<textarea id="bless-' + it.id + '" placeholder="一句祝福的話（可留白）" maxlength="200"></textarea>' +
+      '<div class="msg" id="msg-' + it.id + '"></div>' +
+      '<button class="btn" onclick="submitClaim(\'' + it.id + '\', this)">送出認領</button> ' +
+      '<button class="btn ghost" onclick="toggleForm(null)">取消</button>' +
+      '</div>'
+    ) : '';
+    return '<div class="card' + (claimed ? ' claimed' : '') + '">' +
+      '<h2>' + esc(it.name) + '</h2>' +
+      '<div class="price">' + fmt(it.priceMin) + ' – ' + fmt(it.priceMax) + '</div>' +
+      '<div class="badges">' +
+        '<span class="badge' + (it.needBeforeBirth ? '' : ' later') + '">' + (it.needBeforeBirth ? '出生前必備' : '可晚點買') + '</span>' +
+        (it.joint ? '<span class="badge joint">適合合資</span>' : '') +
+      '</div>' +
+      '<div class="note">' + esc(it.note || '') + '</div>' +
+      (claimed ? '<span class="claimed-stamp">已認領</span>' : '') +
+      sponsors +
+      (canClaim ? '<div><button class="btn" onclick="toggleForm(\'' + it.id + '\')">我要認領</button></div>' : '') +
+      form +
+    '</div>';
+  }).join('');
+
+  const wall = document.getElementById('wall');
+  const withBlessing = state.claims.filter(c => c.blessing);
+  wall.innerHTML = withBlessing.length ? withBlessing.map(c => {
+    const it = state.items.find(x => x.id === c.itemId);
+    return '<div class="wall-item"><b>' + esc(c.name) + '</b>（' + esc(it ? it.name : '') + '）：「' + esc(c.blessing) + '」</div>';
+  }).join('') : '<div class="empty">還沒有祝福，來當第一個吧！</div>';
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+function toggleForm(id) { openFormFor = id; render(); if (id) { const el = document.getElementById('name-' + id); if (el) el.focus(); } }
+
+async function submitClaim(itemId, btn) {
+  const name = document.getElementById('name-' + itemId).value.trim();
+  const blessing = document.getElementById('bless-' + itemId).value.trim();
+  const msg = document.getElementById('msg-' + itemId);
+  if (!name) { msg.textContent = '請先填寫名字。'; return; }
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ itemId, name, blessing }) });
+    const j = await r.json();
+    if (!j.ok) { msg.textContent = j.error || '認領失敗，請再試一次。'; btn.disabled = false; return; }
+    openFormFor = null;
+    await fetchState();
+  } catch (e) {
+    msg.textContent = '網路有問題，請再試一次。'; btn.disabled = false;
+  }
+}
+
+async function unclaim(claimId, btn) {
+  if (!confirm('確定要取消這筆認領嗎？')) return;
+  btn.disabled = true;
+  try {
+    await fetch('/api/unclaim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ claimId }) });
+    await fetchState();
+  } catch (e) { btn.disabled = false; }
+}
+
+fetchState();
+setInterval(fetchState, 5000);
+</script>
+</body>
+</html>

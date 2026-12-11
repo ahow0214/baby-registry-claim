@@ -1,0 +1,25 @@
+# 相依套件
+node_modules/
+
+# 環境變數（本機 DATABASE_URL 等，不進版控）
+.env
+.env.local
+.env.*.local
+
+# macOS
+.DS_Store
+
+# 執行紀錄
+*.log
+
+# 本機隧道工具與暫存（部署不需要）
+cloudflared
+ngrok
+ngrok.tgz
+lt.log
+tunnel.log
+cf2.log
+pinggy.log
+server.log
+
+# data.json 刻意不忽略：它是種子資料來源，seed.js 會讀它匯入 Neon。

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: baby-registry-claim
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # DATABASE_URL 不寫在這裡（含有密碼），請在 Render 儀表板
+      # 的 Environment 設定，或用 Neon 整合帶入。
+      - key: DATABASE_URL
+        sync: false
