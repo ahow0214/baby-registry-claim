@@ -46,53 +46,18 @@
   
   header { text-align: center; padding: 12px 0 8px; }
 
-  /* 奶茶替身：獨立自由漫遊的聖誕皮卡丘 */
-  .pika-roam {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 110px;
-    z-index: 500;
-    pointer-events: none;
-    will-change: transform;
-  }
-  @media (min-width: 640px) {
-    .pika-roam { width: 140px; }
-  }
-  .pika-flip {
-    width: 100%;
-    transform-origin: center center;
-    pointer-events: none;
-  }
+  /* 奶茶替身：聖誕皮卡丘主角圖 */
   .pika-face {
     display: block;
-    width: 100%;
+    width: 150px;
     height: auto;
-    margin: 0;
+    margin: 0 auto 4px;
     padding: 0;
     border: 0;
     outline: none;
     box-shadow: none;
     filter: none;
     background: transparent;
-    pointer-events: none;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pika-roam {
-      position: static;
-      left: auto;
-      top: auto;
-      width: 150px;
-      margin: 0 0 4px;
-      z-index: auto;
-      transform: none !important;
-      will-change: auto;
-    }
-    .pika-flip {
-      transform: none !important;
-    }
   }
 
   /* 標題區：皮卡丘左右各一顆純 CSS 寶貝球 */
@@ -494,325 +459,23 @@
 <body>
 <div class="wrap">
   <header>
-    <!-- 奶茶替身：獨立自由漫遊的聖誕皮卡丘 -->
+    <!-- 奶茶替身：聖誕皮卡丘主角圖 -->
     <div class="hero">
     <span class="pokeball" aria-hidden="true"></span>
-    <div class="pika-roam" id="pikaRoam">
-      <div class="pika-flip" id="pikaFlip">
-        <video class="pika-face" id="pikaHero" autoplay muted loop playsinline poster="milktea-pikachu.png" aria-label="聖誕皮卡丘奶茶">
-          <source src="pikachu-dance.webm" type="video/webm">
-        </video>
-      </div>
-    </div>
+    <video class="pika-face" id="pikaHero" autoplay muted loop playsinline poster="milktea-pikachu.png" aria-label="聖誕皮卡丘奶茶">
+      <source src="pikachu-dance.webm" type="video/webm">
+    </video>
     <span class="pokeball" aria-hidden="true"></span>
     </div>
     <script>
       (function () {
         var el = document.getElementById('pikaHero');
-        var roam = document.getElementById('pikaRoam');
-        var flip = document.getElementById('pikaFlip');
-        if (!el || !roam || !flip) return;
+        if (!el) return;
         var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
         var ua = navigator.userAgent || '';
         var isIOS = /iP(ad|hone|od)/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         var isSafari = /^((?!chrome|android|crios|fxios|edgios|opr).)*safari/i.test(ua);
         var canPlayWebm = typeof el.canPlayType === 'function' && !!el.canPlayType('video/webm; codecs="vp9"');
-
-        var rafId = null;
-        var running = false;
-        var initialized = false;
-        var lastTs = 0;
-        var mode = 'idle'; // 'idle' | 'walk' | 'hop'
-        var elapsed = 0;
-        var duration = 2600;
-        var formCheckAcc = 0;
-        var posX = 0;
-        var posY = 0;
-        var startX = 0;
-        var startY = 0;
-        var targetX = 0;
-        var targetY = 0;
-        var jumpHeight = 0;
-        var walkSteps = 3;
-        var bounds = null;
-
-        function clamp(v, lo, hi) {
-          return v < lo ? lo : (v > hi ? hi : v);
-        }
-
-        function rand(lo, hi) {
-          return lo + Math.random() * (hi - lo);
-        }
-
-        function easeInOutCubic(t) {
-          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        }
-
-        function easeInOutSine(t) {
-          return -(Math.cos(Math.PI * t) - 1) / 2;
-        }
-
-        function refreshBounds() {
-          var vw = window.innerWidth || document.documentElement.clientWidth || 360;
-          var vh = window.innerHeight || document.documentElement.clientHeight || 640;
-          var w = roam.offsetWidth || (vw >= 640 ? 140 : 110);
-          var h = roam.offsetHeight || w;
-          var padX = 8;
-          var padTop = 16;
-          var padBottom = 8;
-          bounds = {
-            vw: vw,
-            vh: vh,
-            w: w,
-            h: h,
-            minX: padX,
-            maxX: Math.max(padX, vw - w - padX),
-            minY: padTop,
-            bottomY: Math.max(padTop, vh - h - padBottom)
-          };
-          return bounds;
-        }
-
-        function getFormRect() {
-          var form = document.querySelector('.form');
-          if (!form) return null;
-          var r = form.getBoundingClientRect();
-          if (r.width <= 0 || r.height <= 0) return null;
-          if (r.bottom < 0 || r.top > (window.innerHeight || 0)) return null;
-          return r;
-        }
-
-        function rectsOverlap(x, y, w, h, rect, margin) {
-          if (!rect) return false;
-          var m = margin || 0;
-          return !(x + w + m <= rect.left || x - m >= rect.right || y + h + m <= rect.top || y - m >= rect.bottom);
-        }
-
-        function applyTransform(x, y) {
-          roam.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
-        }
-
-        function applyFacing(dir) {
-          flip.style.transform = dir < 0 ? 'scaleX(-1)' : 'scaleX(1)';
-        }
-
-        function pickTarget(nextMode) {
-          var b = refreshBounds();
-          var formRect = getFormRect();
-          var best = null;
-          var bestScore = -1e9;
-          var wideDesktop = b.vw >= 960;
-
-          for (var i = 0; i < 14; i++) {
-            var tx, ty;
-            var useEdge = nextMode === 'hop' && Math.random() < (wideDesktop ? 0.38 : 0.2);
-
-            if (useEdge) {
-              var onLeft = Math.random() < 0.5;
-              var edgeBand = wideDesktop ? Math.min(70, (b.vw - 760) * 0.4) : 14;
-              tx = onLeft
-                ? rand(b.minX, Math.min(b.maxX, b.minX + edgeBand))
-                : rand(Math.max(b.minX, b.maxX - edgeBand), b.maxX);
-              var edgeTop = Math.max(b.minY, Math.min(b.bottomY, b.vh * (wideDesktop ? 0.45 : 0.65)));
-              ty = rand(edgeTop, b.bottomY);
-            } else {
-              if (formRect && Math.random() < 0.65) {
-                var sideMargin = Math.min(100, (b.maxX - b.minX) * 0.28);
-                tx = Math.random() < 0.5
-                  ? rand(b.minX, b.minX + sideMargin)
-                  : rand(b.maxX - sideMargin, b.maxX);
-              } else {
-                tx = rand(b.minX, b.maxX);
-              }
-              ty = clamp(b.bottomY - rand(0, 22), b.minY, b.bottomY);
-            }
-
-            tx = clamp(tx, b.minX, b.maxX);
-            ty = clamp(ty, b.minY, b.bottomY);
-
-            var dx = tx - posX;
-            var dy = ty - posY;
-            var dist = Math.sqrt(dx * dx + dy * dy);
-            var score = 0;
-
-            var minDist = Math.min(90, (b.maxX - b.minX) * 0.35);
-            if (dist < minDist) {
-              score -= (minDist - dist) * 2;
-            } else {
-              score += Math.min(dist, 320) * 0.15;
-            }
-
-            if (rectsOverlap(tx, ty, b.w, b.h, formRect, 12)) {
-              score -= 1000;
-            }
-
-            score -= (b.bottomY - ty) * 0.08;
-
-            if (score > bestScore) {
-              bestScore = score;
-              best = { x: tx, y: ty };
-            }
-          }
-          return best || { x: b.maxX, y: b.bottomY };
-        }
-
-        function enterIdle(minMs, maxMs) {
-          mode = 'idle';
-          elapsed = 0;
-          formCheckAcc = 0;
-          duration = rand(minMs || 2400, maxMs || 5000);
-          startX = posX;
-          startY = posY;
-          targetX = posX;
-          targetY = posY;
-          applyTransform(posX, posY);
-        }
-
-        function enterMove() {
-          var b = refreshBounds();
-          var perched = (b.bottomY - posY) > 40;
-          var nextMode = (perched || Math.random() < 0.45) ? 'hop' : 'walk';
-          var target = pickTarget(nextMode);
-
-          startX = posX;
-          startY = posY;
-          targetX = target.x;
-          targetY = target.y;
-
-          var dx = targetX - startX;
-          var dy = targetY - startY;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (Math.abs(dx) > 4) {
-            applyFacing(dx < 0 ? -1 : 1);
-          }
-
-          elapsed = 0;
-          if (nextMode === 'hop') {
-            mode = 'hop';
-            duration = clamp(700 + dist * 1.15, 760, 1350);
-            var desiredJump = clamp(65 + dist * 0.22, 70, 165);
-            var peakBaseline = Math.min(startY, targetY);
-            var maxSafeJump = Math.max(24, peakBaseline - b.minY);
-            jumpHeight = Math.min(desiredJump, maxSafeJump);
-          } else {
-            mode = 'walk';
-            duration = clamp(950 + dist * 3.6, 1100, 2900);
-            walkSteps = Math.max(2, Math.round(dist / 65));
-            jumpHeight = 0;
-          }
-        }
-
-        function step(ts) {
-          if (!running) return;
-          if (!lastTs) lastTs = ts;
-          var dt = Math.min(ts - lastTs, 100);
-          lastTs = ts;
-
-          var b = bounds || refreshBounds();
-
-          if (mode === 'idle') {
-            elapsed += dt;
-            formCheckAcc += dt;
-            if (formCheckAcc >= 250) {
-              formCheckAcc = 0;
-              var formRect = getFormRect();
-              if (formRect && rectsOverlap(posX, posY, b.w, b.h, formRect, 8)) {
-                if (duration - elapsed > 380) {
-                  duration = elapsed + 380;
-                }
-              }
-            }
-            if (elapsed >= duration) {
-              enterMove();
-            }
-          } else if (mode === 'walk') {
-            elapsed += dt;
-            var u = clamp(elapsed / duration, 0, 1);
-            var e = easeInOutCubic(u);
-            var cx = startX + (targetX - startX) * e;
-            var baseY = startY + (targetY - startY) * e;
-            var env = Math.sin(u * Math.PI);
-            var bob = Math.abs(Math.sin(u * walkSteps * Math.PI)) * 9 * env;
-            posX = clamp(cx, b.minX, b.maxX);
-            posY = clamp(baseY - bob, b.minY, b.bottomY);
-            applyTransform(posX, posY);
-            if (u >= 1) {
-              posX = clamp(targetX, b.minX, b.maxX);
-              posY = clamp(targetY, b.minY, b.bottomY);
-              enterIdle();
-            }
-          } else if (mode === 'hop') {
-            elapsed += dt;
-            var uh = clamp(elapsed / duration, 0, 1);
-            var eh = easeInOutSine(uh);
-            var hx = startX + (targetX - startX) * eh;
-            var hBaseY = startY + (targetY - startY) * eh;
-            var arc = 4 * jumpHeight * uh * (1 - uh);
-            posX = clamp(hx, b.minX, b.maxX);
-            posY = clamp(hBaseY - arc, b.minY, b.bottomY);
-            applyTransform(posX, posY);
-            if (uh >= 1) {
-              posX = clamp(targetX, b.minX, b.maxX);
-              posY = clamp(targetY, b.minY, b.bottomY);
-              enterIdle();
-            }
-          }
-
-          rafId = window.requestAnimationFrame(step);
-        }
-
-        function clampToViewport() {
-          if (!running) return;
-          var b = refreshBounds();
-          posX = clamp(posX, b.minX, b.maxX);
-          posY = clamp(posY, b.minY, b.bottomY);
-          startX = clamp(startX, b.minX, b.maxX);
-          startY = clamp(startY, b.minY, b.bottomY);
-          targetX = clamp(targetX, b.minX, b.maxX);
-          targetY = clamp(targetY, b.minY, b.bottomY);
-          if (mode === 'idle' && (b.bottomY - posY) < 40) {
-            posY = b.bottomY;
-          }
-          applyTransform(posX, posY);
-        }
-
-        function startRoam() {
-          if (running) return;
-          running = true;
-          var b = refreshBounds();
-          if (!initialized) {
-            posX = Math.max(b.minX, b.maxX - 8);
-            posY = b.bottomY;
-            initialized = true;
-          } else {
-            posX = clamp(posX, b.minX, b.maxX);
-            posY = clamp(posY, b.minY, b.bottomY);
-          }
-          applyFacing(1);
-          enterIdle(1600, 2600);
-          lastTs = 0;
-          rafId = window.requestAnimationFrame(step);
-        }
-
-        function stopRoam() {
-          running = false;
-          if (rafId !== null) {
-            window.cancelAnimationFrame(rafId);
-            rafId = null;
-          }
-          roam.style.transform = '';
-          flip.style.transform = '';
-        }
-
-        function attachMediaResize(node) {
-          if (!node) return;
-          if (node.tagName === 'VIDEO') {
-            node.addEventListener('loadedmetadata', clampToViewport);
-          } else if (node.tagName === 'IMG') {
-            node.addEventListener('load', clampToViewport);
-          }
-        }
 
         function replaceWithImg(src) {
           if (!el.parentNode) return;
@@ -828,7 +491,6 @@
           }
           el.parentNode.replaceChild(img, el);
           el = img;
-          attachMediaResize(el);
         }
 
         function createVideo() {
@@ -854,32 +516,25 @@
 
         function applyHeroMedia() {
           if (reducedMotion && reducedMotion.matches) {
-            stopRoam();
             if (el.tagName !== 'IMG' || el.getAttribute('src') !== 'milktea-pikachu.png') {
               replaceWithImg('milktea-pikachu.png');
             }
-          } else {
-            if (isIOS || isSafari || !canPlayWebm) {
-              if (el.tagName !== 'IMG' || el.getAttribute('src') !== 'pikachu-dance.webp') {
-                replaceWithImg('pikachu-dance.webp');
-              }
-            } else if (el.tagName !== 'VIDEO' && el.parentNode) {
-              var v = createVideo();
-              el.parentNode.replaceChild(v, el);
-              el = v;
-              attachMediaResize(el);
-              if (typeof v.play === 'function') {
-                var p = v.play();
-                if (p && typeof p.catch === 'function') p.catch(function () {});
-              }
+          } else if (isIOS || isSafari || !canPlayWebm) {
+            if (el.tagName !== 'IMG' || el.getAttribute('src') !== 'pikachu-dance.webp') {
+              replaceWithImg('pikachu-dance.webp');
             }
-            startRoam();
+          } else if (el.tagName !== 'VIDEO' && el.parentNode) {
+            var v = createVideo();
+            el.parentNode.replaceChild(v, el);
+            el = v;
+            if (typeof v.play === 'function') {
+              var p = v.play();
+              if (p && typeof p.catch === 'function') p.catch(function () {});
+            }
           }
         }
 
-        attachMediaResize(el);
         applyHeroMedia();
-        window.addEventListener('resize', clampToViewport);
         if (reducedMotion) {
           if (reducedMotion.addEventListener) {
             reducedMotion.addEventListener('change', applyHeroMedia);
