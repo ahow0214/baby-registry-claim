@@ -52,20 +52,7 @@
     height: auto;
     margin: 0 auto 4px;
     filter: drop-shadow(0 4px 8px rgba(238, 154, 0, 0.3));
-    transform-origin: 50% 90%;
-    animation: pika-dance 3s ease-in-out infinite;
-  }
-  @keyframes pika-dance {
-    0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
-    15% { transform: translateY(-4px) rotate(-3deg) scale(1, 1); }
-    30% { transform: translateY(0) rotate(3deg) scale(1, 1); }
-    45% { transform: translateY(-10px) rotate(0deg) scale(0.96, 1.05); }
-    55% { transform: translateY(0) rotate(0deg) scale(1.06, 0.94); }
-    65% { transform: translateY(-3px) rotate(-2deg) scale(1, 1); }
-    80% { transform: translateY(0) rotate(2deg) scale(1, 1); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pika-face { animation: none; }
+    background: transparent;
   }
 
   /* 標題區：皮卡丘左右各一顆純 CSS 寶貝球 */
@@ -470,9 +457,84 @@
     <!-- 奶茶替身：聖誕皮卡丘主角圖 -->
     <div class="hero">
     <span class="pokeball" aria-hidden="true"></span>
-    <img class="pika-face" src="milktea-pikachu.png" alt="聖誕皮卡丘奶茶">
+    <video class="pika-face" id="pikaHero" autoplay muted loop playsinline poster="milktea-pikachu.png" aria-label="聖誕皮卡丘奶茶">
+      <source src="pikachu-dance.webm" type="video/webm">
+    </video>
     <span class="pokeball" aria-hidden="true"></span>
     </div>
+    <script>
+      (function () {
+        var el = document.getElementById('pikaHero');
+        if (!el) return;
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+        var ua = navigator.userAgent || '';
+        var isIOS = /iP(ad|hone|od)/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var isSafari = /^((?!chrome|android|crios|fxios|edgios|opr).)*safari/i.test(ua);
+        var canPlayWebm = typeof el.canPlayType === 'function' && !!el.canPlayType('video/webm; codecs="vp9"');
+
+        function replaceWithImg(src) {
+          if (!el.parentNode) return;
+          var img = document.createElement('img');
+          img.id = 'pikaHero';
+          img.className = 'pika-face';
+          img.src = src;
+          img.alt = '聖誕皮卡丘奶茶';
+          if (el.tagName === 'VIDEO') {
+            el.pause();
+            el.removeAttribute('src');
+            while (el.firstChild) el.removeChild(el.firstChild);
+          }
+          el.parentNode.replaceChild(img, el);
+          el = img;
+        }
+
+        function createVideo() {
+          var v = document.createElement('video');
+          v.id = 'pikaHero';
+          v.className = 'pika-face';
+          v.autoplay = true;
+          v.muted = true;
+          v.loop = true;
+          v.playsInline = true;
+          v.setAttribute('autoplay', '');
+          v.setAttribute('muted', '');
+          v.setAttribute('loop', '');
+          v.setAttribute('playsinline', '');
+          v.poster = 'milktea-pikachu.png';
+          v.setAttribute('aria-label', '聖誕皮卡丘奶茶');
+          var s = document.createElement('source');
+          s.src = 'pikachu-dance.webm';
+          s.type = 'video/webm';
+          v.appendChild(s);
+          return v;
+        }
+
+        function applyHeroMedia() {
+          if (reducedMotion && reducedMotion.matches) {
+            if (el.tagName !== 'IMG' || el.getAttribute('src') !== 'milktea-pikachu.png') {
+              replaceWithImg('milktea-pikachu.png');
+            }
+          } else if (isIOS || isSafari || !canPlayWebm) {
+            if (el.tagName !== 'IMG' || el.getAttribute('src') !== 'pikachu-dance.webp') {
+              replaceWithImg('pikachu-dance.webp');
+            }
+          } else if (el.tagName !== 'VIDEO' && el.parentNode) {
+            var v = createVideo();
+            el.parentNode.replaceChild(v, el);
+            el = v;
+          }
+        }
+
+        applyHeroMedia();
+        if (reducedMotion) {
+          if (reducedMotion.addEventListener) {
+            reducedMotion.addEventListener('change', applyHeroMedia);
+          } else if (reducedMotion.addListener) {
+            reducedMotion.addListener(applyHeroMedia);
+          }
+        }
+      })();
+    </script>
     <h1>皮卡丘的嬰兒用品認領清單</h1>
     <div class="sub">寶寶預產期 2027 年 5 月 3 日<br>爸爸陳邦豪、媽媽劉宜欣</div>
   </header>
