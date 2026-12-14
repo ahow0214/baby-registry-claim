@@ -322,8 +322,9 @@ async function startServer() {
       ['rocker', '電動安撫搖椅', 6000, 13000, false, false, '安撫哄睡用，視寶寶氣質決定，可晚點買。', 9]
     ];
 
-    // 寫入種子資料 (若已存在則略過)
-    for (const item of seedItems) {
+    // 寫入種子資料：只在品項表完全空的時候才種，避免後台刪掉的品項在重啟後復活
+    const existing = await pool.query('SELECT COUNT(*)::int AS n FROM items');
+    for (const item of (existing.rows[0].n === 0 ? seedItems : [])) {
       await pool.query(
         `INSERT INTO items (id, name, price_min, price_max, need_before_birth, joint, note, sort_order)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8)

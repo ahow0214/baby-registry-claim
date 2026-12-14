@@ -55,15 +55,6 @@
       "note": "夜視清晰、具哭聲偵測與溫度顯示。"
     },
     {
-      "id": "purifier",
-      "name": "空氣清淨機",
-      "priceMin": 6000,
-      "priceMax": 16000,
-      "needBeforeBirth": false,
-      "joint": true,
-      "note": "放嬰兒房，維持空氣品質；新竹濕度高，搭配除濕留意。"
-    },
-    {
       "id": "highchair",
       "name": "成長餐椅",
       "priceMin": 4000,
