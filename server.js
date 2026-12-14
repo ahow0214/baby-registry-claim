@@ -173,28 +173,9 @@ app.post('/api/claim', async (req, res, next) => {
   }
 });
 
-// 取消認領路由
-app.post('/api/unclaim', async (req, res, next) => {
-  const { claimId } = req.body;
-
-  if (!claimId) {
-    return res.status(400).json({ ok: false, error: '缺少認領 ID。' });
-  }
-
-  try {
-    const result = await pool.query(
-      'DELETE FROM claim_logs WHERE id = $1 RETURNING id',
-      [claimId]
-    );
-
-    if (result.rows.length === 0) {
-      return res.status(404).json({ ok: false, error: '找不到這筆認領。' });
-    }
-
-    res.status(200).json({ ok: true });
-  } catch (err) {
-    next(err);
-  }
+// 公開取消認領已停用（避免他人誤刪）；取消請走後台 /api/admin/claims/:id
+app.post('/api/unclaim', (req, res) => {
+  res.status(403).json({ ok: false, error: '認領後如需取消，請聯絡爸爸媽媽處理。' });
 });
 
 // ---- 後台管理 API（給 Muse 空間後台用）----

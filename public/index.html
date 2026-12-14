@@ -717,8 +717,7 @@ function render() {
     const canClaim = it.joint || !claimed;
     const sponsors = cs.map(c =>
       '<div class="sponsor"><b>' + esc(c.name) + '</b> 認領了這項' +
-      (c.blessing ? '<div class="blessing">「' + esc(c.blessing) + '」</div>' : '') +
-      ' <button class="btn ghost small" onclick="unclaim(\'' + c.id + '\', this)">取消這筆認領</button></div>'
+      (c.blessing ? '<div class="blessing">「' + esc(c.blessing) + '」</div>' : '') + '</div>'
     ).join('');
     const form = (openFormFor === it.id) ? (
       '<div class="form">' +
@@ -785,14 +784,6 @@ async function submitClaim(itemId, btn) {
   }
 }
 
-async function unclaim(claimId, btn) {
-  if (!confirm('確定要取消這筆認領嗎？')) return;
-  btn.disabled = true;
-  try {
-    await fetch('/api/unclaim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ claimId }) });
-    await fetchState();
-  } catch (e) { btn.disabled = false; }
-}
 
 fetchState();
 setInterval(fetchState, 5000);
