@@ -206,6 +206,15 @@
       "needBeforeBirth": true,
       "joint": false,
       "note": "出生前必備"
+    },
+    {
+      "id": "pregnancy-seatbelt",
+      "name": "孕婦安全帶",
+      "priceMin": 300,
+      "priceMax": 1500,
+      "needBeforeBirth": true,
+      "joint": false,
+      "note": "開車/坐車時把安全帶下緣固定在大腿、避開肚子，保護媽媽和皮卡丘。"
     }
   ],
   "claims": [],
