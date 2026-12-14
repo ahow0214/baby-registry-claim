@@ -462,8 +462,8 @@
     <!-- 奶茶替身：聖誕皮卡丘主角圖 -->
     <div class="hero">
     <span class="pokeball" aria-hidden="true"></span>
-    <video class="pika-face" id="pikaHero" autoplay muted loop playsinline poster="milktea-pikachu.png?v=4" aria-label="聖誕皮卡丘奶茶">
-      <source src="pikachu-dance.webm?v=4" type="video/webm">
+    <video class="pika-face" id="pikaHero" autoplay muted loop playsinline poster="milktea-pikachu.png?v=5" aria-label="聖誕皮卡丘奶茶">
+      <source src="pikachu-dance.webm?v=5" type="video/webm">
     </video>
     <span class="pokeball" aria-hidden="true"></span>
     </div>
@@ -505,10 +505,10 @@
           v.setAttribute('muted', '');
           v.setAttribute('loop', '');
           v.setAttribute('playsinline', '');
-          v.poster = 'milktea-pikachu.png?v=4';
+          v.poster = 'milktea-pikachu.png?v=5';
           v.setAttribute('aria-label', '聖誕皮卡丘奶茶');
           var s = document.createElement('source');
-          s.src = 'pikachu-dance.webm?v=4';
+          s.src = 'pikachu-dance.webm?v=5';
           s.type = 'video/webm';
           v.appendChild(s);
           return v;
@@ -516,12 +516,12 @@
 
         function applyHeroMedia() {
           if (reducedMotion && reducedMotion.matches) {
-            if (el.tagName !== 'IMG' || el.getAttribute('src') !== 'milktea-pikachu.png?v=4') {
-              replaceWithImg('milktea-pikachu.png?v=4');
+            if (el.tagName !== 'IMG' || el.getAttribute('src') !== 'milktea-pikachu.png?v=5') {
+              replaceWithImg('milktea-pikachu.png?v=5');
             }
           } else if (isIOS || isSafari || !canPlayWebm) {
-            if (el.tagName !== 'IMG' || el.getAttribute('src') !== 'pikachu-dance.webp?v=4') {
-              replaceWithImg('pikachu-dance.webp?v=4');
+            if (el.tagName !== 'IMG' || el.getAttribute('src') !== 'pikachu-dance.webp?v=5') {
+              replaceWithImg('pikachu-dance.webp?v=5');
             }
           } else if (el.tagName !== 'VIDEO' && el.parentNode) {
             var v = createVideo();

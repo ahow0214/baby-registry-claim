@@ -15,9 +15,9 @@ def recolor_rgba(arr):
     sat = np.where(mx>0, d/np.where(mx==0,1,mx), 0)
     val = mx
     w = np.clip((hue-14)/8,0,1)*np.clip((72-hue)/10,0,1)*np.clip((sat-0.15)/0.15,0,1)*(a>10)
-    new_sat = sat*(1-0.62*w)
-    new_val = np.clip(val + (1-val)*0.55*w, 0, 1)
-    hue = hue + (52-hue)*0.65*w
+    new_sat = sat+(0.82-sat)*w
+    new_val = np.clip(val + (0.98-val)*0.5*w, 0, 1)
+    hue = hue + (48-hue)*0.85*w
     h = hue/60.0
     c = new_val*new_sat
     x = c*(1-np.abs(h%2-1))
